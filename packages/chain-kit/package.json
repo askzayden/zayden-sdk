@@ -1,0 +1,65 @@
+{
+  "name": "@askzayden/chain-kit",
+  "version": "0.1.2",
+  "description": "Add Zayden to your chain: the chain adapter file format, a validator, and the checks a chain must pass (decode, dry-run, token read, holders) before Zayden lists it. Plus Explain buttons for Blockscout and Gully Explorer.",
+  "keywords": [
+    "zayden",
+    "chain",
+    "evm",
+    "rollup",
+    "blockscout",
+    "explorer",
+    "adapter",
+    "cli"
+  ],
+  "homepage": "https://docs.askzayden.xyz/chains/",
+  "bugs": {
+    "url": "https://github.com/askzayden/zayden-sdk/issues"
+  },
+  "license": "MIT",
+  "author": "Gully Labs <team@gullylabs.xyz> (https://askzayden.xyz)",
+  "type": "module",
+  "bin": {
+    "zayden-chain": "bin/zayden-chain.js"
+  },
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./schema.json": "./schema/chain-adapter.schema.json",
+    "./package.json": "./package.json",
+    "./explorer": "./explorer/zayden-explorer-explain.js",
+    "./explorer/sri.json": "./explorer/sri.json"
+  },
+  "files": [
+    "bin",
+    "src",
+    "schema",
+    "chains",
+    "explorer",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build-explorer.mjs && node --check bin/zayden-chain.js",
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:live": "node bin/zayden-chain.js test chains/morion-testnet.json",
+    "prepack": "npm run build && npm test",
+    "e2e": "node test/e2e.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/askzayden/zayden-sdk.git",
+    "directory": "packages/chain-kit"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://docs.askzayden.xyz/chains/chain-adapter.schema.json",
+  "key": "morion-testnet",
+  "name": "Morion Testnet",
+  "chainId": 7878787,
+  "family": "evm",
+  "testnet": true,
+  "nativeToken": { "name": "Ether", "symbol": "ETH", "decimals": 18 },
+  "rpc": [{ "url": "https://rpc.railhaus.xyz/open/evm/7878787", "note": "Railhaus open endpoint, 25 requests a second per visitor" }],
+  "explorer": { "type": "gully", "url": "https://explorer.morionhq.xyz", "txPath": "/tx/{hash}", "addressPath": "/address/{address}" },
+  "tokenList": [{ "address": "0x050f8271549538DADDbdAD571E22878BDbC59aC0", "symbol": "WETH", "name": "Wrapped Ether", "decimals": 18 }],
+  "knownContracts": [
+    { "address": "0x050f8271549538DADDbdAD571E22878BDbC59aC0", "name": "WETH9", "kind": "token" },
+    { "address": "0xcA11bde05977b3631167028862bE2a173976CA11", "name": "Multicall3", "kind": "utility" },
+    { "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3", "name": "Permit2", "kind": "approvals" },
+    { "address": "0x32a0872A17830A8E62dD6f13173a9DBb9d9B13f2", "name": "Zayden signers", "kind": "zayden" },
+    { "address": "0x61dB90e4dF5262B96dC770D8e7fc7965D528e9C8", "name": "Zayden anchors", "kind": "zayden" }
+  ],
+  "samples": { "tx": "0x99dece6b4286967536c2666cff0684d99ee528e63c0f6c85a45206ba433124d8", "token": "0x050f8271549538DADDbdAD571E22878BDbC59aC0" },
+  "siteOrigins": ["https://explorer.morionhq.xyz"],
+  "contact": { "name": "Gully Labs", "email": "team@gullylabs.xyz", "url": "https://morionhq.xyz" }
+}

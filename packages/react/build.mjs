@@ -1,0 +1,12 @@
+import { rmSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
+import { tsc } from '../scripts/tsc.mjs';
+const ROOT = dirname(fileURLToPath(import.meta.url));
+rmSync(join(ROOT, 'dist'), { recursive: true, force: true });
+tsc(ROOT, '-p', 'tsconfig.json');
+const common = { entryPoints: [join(ROOT, 'src', 'index.tsx')], bundle: true, target: 'es2020', external: ['react', '@askzayden/widget', '@askzayden/sdk'], banner: { js: "'use client';" }, logLevel: 'warning' };
+await build({ ...common, outfile: join(ROOT, 'dist', 'index.js'), format: 'esm' });
+await build({ ...common, outfile: join(ROOT, 'dist', 'index.cjs'), format: 'cjs' });
+console.log('@askzayden/react built');

@@ -1,0 +1,27 @@
+{
+  "name": "zayden-packages",
+  "private": true,
+  "description": "Zayden developer packages: @askzayden/sdk, @askzayden/widget, @askzayden/react, @askzayden/chain-kit. One lock file, one install.",
+  "type": "module",
+  "workspaces": [
+    "sdk",
+    "widget",
+    "react",
+    "chain-kit"
+  ],
+  "scripts": {
+    "build": "npm run build -w @askzayden/sdk && npm run build -w @askzayden/widget && npm run build -w @askzayden/react && npm run build -w @askzayden/chain-kit",
+    "test": "npm test --workspaces",
+    "test:live": "npm run test:live --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/react": "19.3.4",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2"
+  },
+  "license": "MIT"
+}

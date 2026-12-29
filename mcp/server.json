@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "xyz.askzayden/mcp",
+  "title": "Zayden",
+  "description": "Docs answers with sources, plain-words transaction explanations and onchain reads. Read-only.",
+  "websiteUrl": "https://docs.askzayden.xyz/mcp/",
+  "version": "0.4.3",
+  "remotes": [
+    { "type": "streamable-http", "url": "https://mcp.askzayden.xyz/mcp" }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@askzayden/mcp",
+      "version": "0.4.3",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        { "name": "ZAYDEN_API_KEY", "description": "Optional Zayden API key (gai_...). Without it the free limits per network address apply.", "isRequired": false, "isSecret": true }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2506 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Zayden public API",
+    "version": "2026-12-20",
+    "description": "The public routes of the Zayden gateway that @askzayden/sdk wraps. x-status: live = answers on api.askzayden.xyz today; soon = built or planned, not switched on (the client raises a typed error until it is). x-contract is the request the contract test sends to the live API; a renamed path or field fails that test and the build.",
+    "license": {
+      "name": "MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.askzayden.xyz"
+    }
+  ],
+  "x-error-codes": [
+    "bad_input",
+    "bad_question",
+    "bad_request",
+    "bad_token",
+    "busy",
+    "chain_not_served",
+    "chain_required",
+    "daily_limit",
+    "internal",
+    "invalid_api_key",
+    "method_not_allowed",
+    "missing_api_key",
+    "no_map",
+    "not_found",
+    "not_switched_on",
+    "origin_not_allowed",
+    "rate_limited",
+    "source_error",
+    "too_large",
+    "unknown_chain",
+    "unknown_digest"
+  ],
+  "paths": {
+    "/v1/status": {
+      "get": {
+        "operationId": "getStatus",
+        "x-status": "live",
+        "summary": "What is switched on right now",
+        "x-contract": {},
+        "responses": {
+          "200": {
+            "$ref": "#/components/schemas/Status"
+          }
+        }
+      }
+    },
+    "/v1/ask": {
+      "post": {
+        "operationId": "ask",
+        "x-status": "live",
+        "summary": "A docs answer with numbered sources. stream=true answers as server-sent events.",
+        "x-contract": {
+          "body": {
+            "question": "What is RouterHouse?"
+          }
+        },
+        "requestBody": {
+          "$ref": "#/components/schemas/AskRequest"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/schemas/AskAnswer"
+          }
+        }
+      }
+    },
+    "/v1/explain": {
+      "post": {
+        "operationId": "explain",
+        "x-status": "live",
+        "summary": "What a transaction, address, token, call data or wallet request does, in plain words",
+        "x-contract": {
+          "body": {
+            "input": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "chainId": 8453
+          }
+        },
+        "requestBody": {
+          "$ref": "#/components/schemas/ExplainRequest"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/schemas/ExplainResult"
+          }
+        }
+      }
+    },
+    "/v1/explain/chains": {
+      "get": {
+        "operationId": "getChains",
+        "x-status": "live",
+        "summary": "Chains Zayden reads, with live block heads",
+        "x-contract": {},
+        "responses": {
+          "200": {
+            "$ref": "#/components/schemas/ChainsResponse"
+          }
+        }
+      }
+    },
+    "/v1/explain/recent": {
+      "get": {
+        "operationId": "getRecent",
+        "x-status": "live",
+        "summary": "Transactions Zayden picked itself from the newest blocks",
+        "x-contract": {},
+        "responses": {
+          "200": {
+            "$ref": "#/components/schemas/RecentResponse"
+          }
+        }
+      }
+    },
+    "/v1/explain/activity": {
+      "get": {
+        "operationId": "getActivity",
+        "x-status": "live",
+        "summary": "The last hour of events and transfers at an address",
+        "x-contract": {
+          "query": {
+            "chainId": 8453,
+            "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+          }
+        },
+        "parameters": [
+          {
+            "name": "chainId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": [
+                "integer",
+                "string"
+              ]
+            }
+          },
+          {
+            "name": "address",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/schemas/Activity"
+          }
+        }
+      }
+    },
+    "/v1/explain/locate": {
+      "get": {
+        "operationId": "locate",
+        "x-status": "live",
+        "summary": "Which served chains have code or a nonce at an address",
+        "x-contract": {
+          "query": {
+            "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+          }
+        },
+        "parameters": [
+          {
+            "name": "address",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/schemas/Locate"
+          }
+        }
+      }
+    },
+    "/v1/fees": {
+      "get": {
+        "operationId": "getFees",
+        "x-status": "live",
+        "summary": "Which Zayden fee paths are on",
+        "x-contract": {},
+        "responses": {
+          "200": {
+            "$ref": "#/components/schemas/Fees"
+          }
+        }
+      }
+    },
+    "/v1/pricing": {
+      "get": {
+        "operationId": "getPricing",
+        "x-status": "live",
+        "summary": "The price list every Zayden surface reads",
+        "x-contract": {},
+        "responses": {
+          "200": {
+            "$ref": "#/components/schemas/Pricing"
+          }
+        }
+      }
+    },
+    "/v1/record": {
+      "get": {
+        "operationId": "getRecord",
+        "x-status": "live",
+        "summary": "The public accuracy record: totals, recent verdicts, misses",
+        "x-contract": {
+          "query": {
+            "limit": 5
+          }
+        },
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/schemas/Record"
+          }
+        }
+      }
+    },
+    "/v1/record/{id}": {
+      "get": {
+        "operationId": "getVerdict",
+        "x-status": "live",
+        "summary": "One verdict with its Merkle proof and the on-chain inclusion check",
+        "x-contract": {
+          "path": {
+            "id": "$recent"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/schemas/VerdictDetail"
+          }
+        }
+      }
+    },
+    "/v1/attest": {
+      "get": {
+        "operationId": "getAttestation",
+        "x-status": "live",
+        "summary": "The signer and the EIP-712 domain of signed answers",
+        "x-contract": {},
+        "responses": {
+          "200": {
+            "$ref": "#/components/schemas/AttestStatus"
+          }
+        }
+      }
+    },
+    "/v1/attest/proof": {
+      "get": {
+        "operationId": "getProof",
+        "x-status": "live",
+        "summary": "The Merkle proof of one signed answer",
+        "x-contract": {
+          "query": {
+            "digest": "$recent"
+          }
+        },
+        "parameters": [
+          {
+            "name": "digest",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/schemas/Proof"
+          }
+        }
+      }
+    },
+    "/v1/holders/{chain}/{token}": {
+      "get": {
+        "operationId": "getHolders",
+        "x-status": "live",
+        "summary": "The holder map of a token: top holders, clusters, findings",
+        "x-contract": {
+          "path": {
+            "chain": "base",
+            "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+          }
+        },
+        "parameters": [
+          {
+            "name": "chain",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/schemas/HolderMap"
+          }
+        }
+      }
+    },
+    "/v1/token/{chainId}/{address}": {
+      "get": {
+        "operationId": "getToken",
+        "x-status": "live",
+        "summary": "A token read from the chain: price with its source, powers, a $20 sell test, fees, risks",
+        "x-contract": {
+          "path": {
+            "chainId": "8453",
+            "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+          }
+        },
+        "parameters": [
+          {
+            "name": "chainId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "address",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/schemas/TokenRead"
+          }
+        }
+      }
+    },
+    "/v1/check": {
+      "post": {
+        "operationId": "check",
+        "x-status": "live",
+        "summary": "Pass, fail or not checked on a transaction or wallet request that has not been signed, against your policy",
+        "x-contract": {
+          "body": {
+            "chainId": 8453,
+            "from": "0x1111111111111111111111111111111111111111",
+            "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "data": "0x095ea7b30000000000000000000000002222222222222222222222222222222222222222ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "value": "0"
+          }
+        },
+        "requestBody": {
+          "$ref": "#/components/schemas/CheckRequest"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/schemas/CheckResult"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ErrorBody": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "Level": {
+        "type": "string",
+        "enum": [
+          "high",
+          "caution",
+          "none",
+          "unknown"
+        ],
+        "description": "none = no known risks found by these checks, given only when every check ran. Never a promise."
+      },
+      "Status": {
+        "type": "object",
+        "required": [
+          "state",
+          "ask",
+          "explain"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "state": {
+            "type": "string"
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ask": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "explain": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      },
+      "AskRequest": {
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "properties": {
+          "question": {
+            "type": "string",
+            "description": "2 to 2,000 characters"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "role",
+                "content"
+              ],
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "user",
+                    "assistant"
+                  ]
+                },
+                "content": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "stream": {
+            "type": "boolean"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "general": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Citation": {
+        "type": "object",
+        "required": [
+          "n",
+          "title",
+          "url"
+        ],
+        "properties": {
+          "n": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "section": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string"
+          },
+          "product": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Passage": {
+        "type": "object",
+        "required": [
+          "n",
+          "title",
+          "url"
+        ],
+        "properties": {
+          "n": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "section": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "product": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string"
+          },
+          "updated": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "snippet": {
+            "type": "string"
+          }
+        }
+      },
+      "AskAnswer": {
+        "type": "object",
+        "required": [
+          "mode",
+          "answer",
+          "citations"
+        ],
+        "properties": {
+          "mode": {
+            "type": "string",
+            "description": "answer, retrieval_only, not_in_docs or general"
+          },
+          "answer": {
+            "type": "string"
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            }
+          },
+          "passages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Passage"
+            }
+          },
+          "grounded": {
+            "type": "boolean"
+          },
+          "unsupported": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "state": {
+            "type": "string"
+          },
+          "index": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "attestation": {
+            "$ref": "#/components/schemas/Attestation"
+          },
+          "ref": {
+            "type": "string"
+          }
+        }
+      },
+      "WalletRequest": {
+        "type": "object",
+        "required": [
+          "method"
+        ],
+        "properties": {
+          "method": {
+            "type": "string"
+          },
+          "params": {
+            "type": "array",
+            "items": {}
+          }
+        }
+      },
+      "ExplainRequest": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "string",
+            "description": "A transaction hash, an address or call data"
+          },
+          "chainId": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "data": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "request": {
+            "$ref": "#/components/schemas/WalletRequest"
+          },
+          "origin": {
+            "type": "string"
+          }
+        }
+      },
+      "ChainRef": {
+        "type": "object",
+        "required": [
+          "id",
+          "key",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "native": {
+            "type": "string"
+          },
+          "explorer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Fact": {
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "source",
+          "status"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "value": {},
+          "display": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "ok, or unavailable when the check did not run (reason in note)"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      },
+      "Finding": {
+        "type": "object",
+        "required": [
+          "id",
+          "level",
+          "title"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Flow": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "from": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "to": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "token": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "display": {
+            "type": "string"
+          }
+        }
+      },
+      "Link": {
+        "type": "object",
+        "required": [
+          "label",
+          "url"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          }
+        }
+      },
+      "Summary": {
+        "type": "object",
+        "required": [
+          "text",
+          "source"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "description": "template (fixed wording from the facts) or model"
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Attestation": {
+        "type": "object",
+        "required": [
+          "v",
+          "type",
+          "domain",
+          "message",
+          "signer",
+          "signature",
+          "digest"
+        ],
+        "properties": {
+          "v": {
+            "type": "integer"
+          },
+          "type": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "object",
+            "required": [
+              "name",
+              "version",
+              "chainId",
+              "verifyingContract"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              },
+              "chainId": {
+                "type": "integer"
+              },
+              "verifyingContract": {
+                "type": "string"
+              }
+            }
+          },
+          "message": {
+            "type": "object",
+            "required": [
+              "answerHash",
+              "sourcesHash",
+              "factsHash",
+              "subjectHash",
+              "modelHash",
+              "questionCommit",
+              "issuedAt",
+              "salt"
+            ],
+            "properties": {
+              "answerHash": {
+                "type": "string"
+              },
+              "sourcesHash": {
+                "type": "string"
+              },
+              "factsHash": {
+                "type": "string"
+              },
+              "subjectHash": {
+                "type": "string"
+              },
+              "modelHash": {
+                "type": "string"
+              },
+              "questionCommit": {
+                "type": "string"
+              },
+              "issuedAt": {
+                "type": "integer"
+              },
+              "salt": {
+                "type": "string"
+              }
+            }
+          },
+          "inputs": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "signer": {
+            "type": "string"
+          },
+          "signature": {
+            "type": "string"
+          },
+          "digest": {
+            "type": "string"
+          }
+        }
+      },
+      "VerdictRef": {
+        "type": "object",
+        "required": [
+          "id",
+          "signed"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "signed": {
+            "type": "boolean"
+          },
+          "attestation": {
+            "$ref": "#/components/schemas/Attestation"
+          },
+          "verify": {
+            "type": "string"
+          }
+        }
+      },
+      "ExplainResult": {
+        "type": "object",
+        "required": [
+          "kind",
+          "subject",
+          "headline",
+          "level",
+          "levelText",
+          "summary",
+          "facts",
+          "findings",
+          "flows",
+          "links",
+          "checksComplete",
+          "sources",
+          "disclaimer",
+          "asOf"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "tx, address, token, call or request"
+          },
+          "chain": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ChainRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "headline": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/Level"
+          },
+          "levelText": {
+            "type": "string"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/Summary"
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Fact"
+            }
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            }
+          },
+          "flows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Flow"
+            }
+          },
+          "decoded": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Link"
+            }
+          },
+          "checksComplete": {
+            "type": "boolean"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "disclaimer": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/VerdictRef"
+          },
+          "ref": {
+            "type": "string"
+          }
+        }
+      },
+      "ChainHead": {
+        "type": "object",
+        "required": [
+          "number",
+          "time",
+          "ageSec"
+        ],
+        "properties": {
+          "number": {
+            "type": "integer"
+          },
+          "time": {
+            "type": "integer"
+          },
+          "ageSec": {
+            "type": "integer"
+          }
+        }
+      },
+      "Chain": {
+        "type": "object",
+        "required": [
+          "id",
+          "key",
+          "name",
+          "family",
+          "testnet",
+          "served"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "family": {
+            "type": "string"
+          },
+          "testnet": {
+            "type": "boolean"
+          },
+          "mainnet": {
+            "type": "boolean"
+          },
+          "native": {
+            "type": "string"
+          },
+          "explorer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mark": {
+            "type": "string"
+          },
+          "served": {
+            "type": "boolean"
+          },
+          "head": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ChainHead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "ChainsResponse": {
+        "type": "object",
+        "required": [
+          "chains",
+          "reading"
+        ],
+        "properties": {
+          "chains": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Chain"
+            }
+          },
+          "reading": {
+            "type": "integer",
+            "description": "Mainnets whose head was read in the last 10 minutes"
+          },
+          "soon": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        }
+      },
+      "RecentItem": {
+        "type": "object",
+        "required": [
+          "chain",
+          "kind",
+          "subject",
+          "headline",
+          "level",
+          "at"
+        ],
+        "properties": {
+          "chain": {
+            "$ref": "#/components/schemas/ChainRef"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "headline": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/Level"
+          },
+          "levelText": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          }
+        }
+      },
+      "RecentResponse": {
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecentItem"
+            }
+          },
+          "sampleEveryMin": {
+            "type": "number"
+          },
+          "sampler": {
+            "type": "string"
+          },
+          "lastSample": {
+            "type": [
+              "string",
+              "number",
+              "null"
+            ]
+          },
+          "chainsServed": {
+            "type": "integer"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      },
+      "Activity": {
+        "type": "object",
+        "required": [
+          "chain",
+          "address",
+          "isContract",
+          "window",
+          "buckets",
+          "totals",
+          "asOf"
+        ],
+        "properties": {
+          "chain": {
+            "$ref": "#/components/schemas/ChainRef"
+          },
+          "address": {
+            "type": "string"
+          },
+          "isContract": {
+            "type": "boolean"
+          },
+          "token": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": true,
+                "properties": {
+                  "symbol": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "decimals": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "price": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "priceNote": {
+                    "type": "string"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "window": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "buckets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "fromBlock",
+                "events",
+                "transfersIn",
+                "transfersOut"
+              ],
+              "properties": {
+                "fromBlock": {
+                  "type": "integer"
+                },
+                "events": {
+                  "type": "integer"
+                },
+                "transfersIn": {
+                  "type": "integer"
+                },
+                "transfersOut": {
+                  "type": "integer"
+                },
+                "moved": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "totals": {
+            "type": "object",
+            "required": [
+              "events",
+              "transfersIn",
+              "transfersOut"
+            ],
+            "properties": {
+              "events": {
+                "type": "integer"
+              },
+              "transfersIn": {
+                "type": "integer"
+              },
+              "transfersOut": {
+                "type": "integer"
+              }
+            }
+          },
+          "capped": {
+            "type": "boolean"
+          },
+          "counterparties": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "recentTxs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "source": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          }
+        }
+      },
+      "Locate": {
+        "type": "object",
+        "required": [
+          "address",
+          "chains",
+          "best",
+          "asOf"
+        ],
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "chains": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "key",
+                "name",
+                "read"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "served": {
+                  "type": "boolean"
+                },
+                "read": {
+                  "type": "boolean"
+                },
+                "isContract": {
+                  "type": "boolean"
+                },
+                "nonce": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "best": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "asOf": {
+            "type": "string"
+          }
+        }
+      },
+      "Fees": {
+        "type": "object",
+        "required": [
+          "payPerAnswer",
+          "swapReferral",
+          "launchReferral",
+          "zaydenFeeOnSwaps"
+        ],
+        "properties": {
+          "zaydenSafe": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payPerAnswer": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "swapReferral": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "launchReferral": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "zaydenFeeOnSwaps": {
+            "type": "string"
+          }
+        }
+      },
+      "Tier": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "state"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "monthlyUsd": {
+            "type": "number"
+          },
+          "yearlyUsd": {
+            "type": "number"
+          }
+        }
+      },
+      "Pricing": {
+        "type": "object",
+        "required": [
+          "version",
+          "currency",
+          "tiers"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "version": {
+            "type": "integer"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "tiers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Tier"
+            }
+          }
+        }
+      },
+      "Where": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "chainId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "testnet": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "signers": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "anchors": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "signer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Verdict": {
+        "type": "object",
+        "required": [
+          "id",
+          "signed",
+          "kind",
+          "level",
+          "issuedAt",
+          "miss"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "signed": {
+            "type": "boolean"
+          },
+          "chain": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": true,
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "testnet": {
+                    "type": "boolean"
+                  },
+                  "explorer": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "kind": {
+            "type": "string"
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "target": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "level": {
+            "$ref": "#/components/schemas/Level"
+          },
+          "findings": {
+            "type": "array",
+            "items": {}
+          },
+          "block": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "issuedAt": {
+            "type": "string"
+          },
+          "checksDone": {
+            "type": "integer"
+          },
+          "nextCheck": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "events": {
+            "type": "array",
+            "items": {}
+          },
+          "scoring": {
+            "type": "array",
+            "items": {}
+          },
+          "miss": {
+            "type": "boolean"
+          },
+          "anchor": {}
+        }
+      },
+      "Record": {
+        "type": "object",
+        "required": [
+          "total",
+          "flagged",
+          "checked",
+          "misses",
+          "categories",
+          "method",
+          "where",
+          "recent",
+          "missed",
+          "asOf"
+        ],
+        "properties": {
+          "total": {
+            "type": "integer"
+          },
+          "flagged": {
+            "type": "integer"
+          },
+          "checked": {
+            "type": "integer"
+          },
+          "misses": {
+            "type": "integer"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "method": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "events": {},
+          "checkable": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "where": {
+            "$ref": "#/components/schemas/Where"
+          },
+          "recent": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Verdict"
+            }
+          },
+          "missed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Verdict"
+            }
+          },
+          "asOf": {
+            "type": "string"
+          }
+        }
+      },
+      "Proof": {
+        "type": "object",
+        "required": [
+          "digest",
+          "periodStart",
+          "periodEnd",
+          "closed",
+          "anchored"
+        ],
+        "properties": {
+          "digest": {
+            "type": "string"
+          },
+          "periodStart": {
+            "type": "integer"
+          },
+          "periodEnd": {
+            "type": "integer"
+          },
+          "closed": {
+            "type": "boolean"
+          },
+          "root": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "proof": {
+            "oneOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "anchored": {
+            "type": "boolean"
+          },
+          "anchorIndex": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "txHash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "OnChainCheck": {
+        "type": "object",
+        "required": [
+          "checked"
+        ],
+        "properties": {
+          "checked": {
+            "type": "boolean"
+          },
+          "included": {
+            "type": "boolean"
+          },
+          "contract": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      },
+      "VerdictDetail": {
+        "type": "object",
+        "required": [
+          "verdict",
+          "onChain",
+          "where"
+        ],
+        "properties": {
+          "verdict": {
+            "$ref": "#/components/schemas/Verdict"
+          },
+          "proof": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Proof"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "onChain": {
+            "$ref": "#/components/schemas/OnChainCheck"
+          },
+          "where": {
+            "$ref": "#/components/schemas/Where"
+          }
+        }
+      },
+      "AttestStatus": {
+        "type": "object",
+        "required": [
+          "signer",
+          "domain",
+          "periodSec",
+          "typeString"
+        ],
+        "properties": {
+          "signer": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "periodSec": {
+            "type": "integer"
+          },
+          "typeString": {
+            "type": "string"
+          }
+        }
+      },
+      "HolderNode": {
+        "type": "object",
+        "required": [
+          "id",
+          "balance",
+          "kind"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "short": {
+            "type": "string"
+          },
+          "rank": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "balance": {
+            "type": "number"
+          },
+          "pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "kind": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cluster": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "HolderMap": {
+        "type": "object",
+        "required": [
+          "state",
+          "chain",
+          "token",
+          "asOf"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "unavailable",
+              "not-token"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "chain": {
+            "type": "object",
+            "required": [
+              "key",
+              "id",
+              "name"
+            ],
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "explorer": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "token": {
+            "type": "object",
+            "required": [
+              "address"
+            ],
+            "additionalProperties": true,
+            "properties": {
+              "address": {
+                "type": "string"
+              },
+              "symbol": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "decimals": {
+                "type": "integer"
+              }
+            }
+          },
+          "holders": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "count": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "shown": {
+                "type": "integer"
+              }
+            }
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HolderNode"
+            }
+          },
+          "metrics": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "holders": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "top1Pct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "top10Pct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "deployerPct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "level",
+                "text"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "level": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "verdict": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "level": {
+                "type": "string"
+              },
+              "line": {
+                "type": "string"
+              }
+            }
+          },
+          "asOf": {
+            "type": "string"
+          }
+        }
+      },
+      "CheckPolicy": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "failOn": {
+            "type": "string",
+            "enum": [
+              "high",
+              "caution"
+            ]
+          },
+          "requireComplete": {
+            "type": "boolean"
+          },
+          "allowUnlimitedApproval": {
+            "type": "boolean"
+          },
+          "maxFeeUsd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "allowTo": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "CheckRequest": {
+        "type": "object",
+        "required": [
+          "chainId"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "chainId": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "data": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "request": {
+            "$ref": "#/components/schemas/WalletRequest"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/CheckPolicy"
+          }
+        }
+      },
+      "FeeBreakdown": {
+        "type": "object",
+        "required": [
+          "rows",
+          "notRead"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "totalUsd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "totalText": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "totalNote": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notRead": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "CheckResult": {
+        "type": "object",
+        "required": [
+          "result",
+          "text",
+          "reasons",
+          "policy",
+          "flags",
+          "notChecked",
+          "card",
+          "asOf"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "result": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "not_checked"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "rule",
+                "text"
+              ],
+              "additionalProperties": true,
+              "properties": {
+                "rule": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "policy": {
+            "$ref": "#/components/schemas/CheckPolicy"
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            }
+          },
+          "fees": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FeeBreakdown"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "notChecked": {
+            "type": "array"
+          },
+          "card": {
+            "$ref": "#/components/schemas/ExplainResult"
+          },
+          "asOf": {
+            "type": "string"
+          }
+        }
+      },
+      "TokenRead": {
+        "type": "object",
+        "required": [
+          "kind",
+          "chain",
+          "address",
+          "level",
+          "levelText",
+          "checksComplete",
+          "risks",
+          "notChecked",
+          "asOf"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "chain": {
+            "$ref": "#/components/schemas/ChainRef"
+          },
+          "address": {
+            "type": "string"
+          },
+          "symbol": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "decimals": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "supply": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "supplyText": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "price": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true,
+            "properties": {
+              "usd": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "unpriced": {
+                "type": "boolean"
+              },
+              "source": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "usdText": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "marketCap": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true,
+            "properties": {
+              "usd": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "usdText": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "liquidity": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "holders": {
+            "type": [
+              "object",
+              "integer",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "ageDays": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "deployer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "powers": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "sellTest": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true,
+            "properties": {
+              "state": {
+                "type": "string"
+              },
+              "text": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "sizeUsd": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          },
+          "fees": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FeeBreakdown"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "risks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "level",
+                "title"
+              ],
+              "additionalProperties": true,
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "level": {
+                  "$ref": "#/components/schemas/Level"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "notChecked": {
+            "type": "array"
+          },
+          "level": {
+            "$ref": "#/components/schemas/Level"
+          },
+          "levelText": {
+            "type": "string"
+          },
+          "checksComplete": {
+            "type": "boolean"
+          },
+          "links": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "disclaimer": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

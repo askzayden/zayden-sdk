@@ -1,0 +1,66 @@
+{
+  "name": "@askzayden/sdk",
+  "version": "0.1.1",
+  "description": "Zayden SDK: plain-words explanations of transactions, addresses and tokens, checks before a wallet prompt, docs answers with sources, and checks of signed answers. Typed, no dependencies. Read-only. Never signs.",
+  "keywords": [
+    "zayden",
+    "sdk",
+    "web3",
+    "evm",
+    "onchain",
+    "explain",
+    "transaction",
+    "wallet",
+    "typescript"
+  ],
+  "homepage": "https://docs.askzayden.xyz/sdk/",
+  "bugs": {
+    "url": "https://github.com/askzayden/zayden-sdk/issues"
+  },
+  "license": "MIT",
+  "author": "Gully Labs <team@gullylabs.xyz> (https://askzayden.xyz)",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./openapi.json": "./openapi/zayden.public.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "openapi",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "gen": "node scripts/gen.mjs",
+    "build": "node scripts/gen.mjs --check && node scripts/build.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:live": "node --test test/live/contract.live.mjs",
+    "prepack": "npm run build && npm test"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/askzayden/zayden-sdk.git",
+    "directory": "packages/sdk"
+  }
+}

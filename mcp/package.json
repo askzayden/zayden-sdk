@@ -1,0 +1,62 @@
+{
+  "name": "@askzayden/mcp",
+  "version": "0.4.3",
+  "mcpName": "xyz.askzayden/mcp",
+  "description": "Zayden MCP server: docs answers with sources, plain-words explanations of transactions and contracts, and onchain reads. Read-only. Never signs.",
+  "keywords": [
+    "zayden",
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "ai-agents",
+    "web3",
+    "evm",
+    "onchain",
+    "explain"
+  ],
+  "homepage": "https://docs.askzayden.xyz/mcp/",
+  "bugs": {
+    "url": "https://github.com/askzayden/zayden-sdk/issues"
+  },
+  "license": "MIT",
+  "author": "Gully Labs <team@gullylabs.xyz> (https://askzayden.xyz)",
+  "type": "module",
+  "bin": {
+    "zayden-mcp": "src/cli.js"
+  },
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "server.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/askzayden/zayden-sdk.git",
+    "directory": "mcp"
+  }
+}

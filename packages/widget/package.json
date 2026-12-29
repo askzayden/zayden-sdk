@@ -1,0 +1,63 @@
+{
+  "name": "@askzayden/widget",
+  "version": "0.1.2",
+  "description": "Zayden widgets: an Explain button, an answer card, a token card, a check-before-you-sign card and a holders panel as custom elements. Themed with CSS variables, dark by default. Read-only. Never signs.",
+  "keywords": [
+    "zayden",
+    "widget",
+    "web-components",
+    "custom-elements",
+    "web3",
+    "evm",
+    "explain",
+    "wallet",
+    "explorer"
+  ],
+  "homepage": "https://docs.askzayden.xyz/widgets/",
+  "bugs": {
+    "url": "https://github.com/askzayden/zayden-sdk/issues"
+  },
+  "license": "MIT",
+  "author": "Gully Labs <team@gullylabs.xyz> (https://askzayden.xyz)",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/zayden-widget.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./hosted": "./dist/zayden-widget.js",
+    "./sri.json": "./dist/zayden-widget.sri.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./dist/zayden-widget.js"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "e2e": "node test/e2e.mjs",
+    "prepack": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@askzayden/sdk": "0.1.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/askzayden/zayden-sdk.git",
+    "directory": "packages/widget"
+  }
+}

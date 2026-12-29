@@ -1,0 +1,60 @@
+{
+  "name": "@askzayden/react",
+  "version": "0.1.2",
+  "description": "Zayden for React: ExplainButton, AnswerCard, TokenCard, PreSignCard and HolderMapPanel. Themed with CSS variables to match your brand, dark by default. Read-only. Never signs.",
+  "keywords": [
+    "zayden",
+    "react",
+    "components",
+    "web3",
+    "evm",
+    "explain",
+    "wallet",
+    "explorer"
+  ],
+  "homepage": "https://docs.askzayden.xyz/widgets/",
+  "bugs": {
+    "url": "https://github.com/askzayden/zayden-sdk/issues"
+  },
+  "license": "MIT",
+  "author": "Gully Labs <team@gullylabs.xyz> (https://askzayden.xyz)",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "prepack": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@askzayden/sdk": "0.1.1",
+    "@askzayden/widget": "0.1.2"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/askzayden/zayden-sdk.git",
+    "directory": "packages/react"
+  }
+}
