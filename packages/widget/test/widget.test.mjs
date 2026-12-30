@@ -61,14 +61,29 @@ test('errors in plain words: soon, site not listed, limits, network', () => {
   assert.match(w.errorText(new Error('boom')).text, /boom/);
 });
 
-test('the Zayden mark is the kit file, byte for byte; five elements are exported', () => {
+test('the Zayden mark is the kit file, byte for byte; six elements are exported', () => {
   const gen = readFileSync(join(ROOT, 'src', 'assets.gen.ts'), 'utf8');
   for (const f of ['zayden-mark-small.svg']) {
     const kit = readFileSync(join(ROOT, '..', '..', 'web', 'kit', 'logo', f));
     assert.ok(gen.includes(kit.toString('base64')), f);
     assert.ok(gen.includes(createHash('sha256').update(kit).digest('hex')));
   }
-  assert.deepEqual(Object.keys(w.ELEMENTS), ['zayden-explain-button', 'zayden-answer-card', 'zayden-token-card', 'zayden-presign-card', 'zayden-holder-map']);
+  assert.deepEqual(Object.keys(w.ELEMENTS), ['zayden-explain-button', 'zayden-answer-card', 'zayden-token-card', 'zayden-presign-card', 'zayden-holder-map', 'zayden-chart']);
+});
+
+test('live chart: the frame address holds only checked values, and carries the line unless it is turned off', () => {
+  const PEED = 'CBzRmZti7kHpVKLqH8qzJPtoZQ5tGfhn9e1GRi92deep', USDC = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
+  assert.equal(w.chartFrameUrl({ chain: 'solana', token: PEED }), `https://askzayden.xyz/embed/chart/solana/${PEED}?theme=dark&by=1`);
+  assert.equal(w.chartFrameUrl({ chain: 'base', token: USDC, period: '1h', theme: 'auto', attribution: 'off' }), `https://askzayden.xyz/embed/chart/base/${USDC}?period=1h&theme=auto`);
+  assert.equal(w.chartFrameUrl({ chain: 'base', token: USDC, period: '9m', theme: '"><script>' }), `https://askzayden.xyz/embed/chart/base/${USDC}?theme=dark&by=1`, 'a period or theme we do not know is left out');
+  for (const bad of [{ chain: 'base' }, { token: USDC }, { chain: 'Base', token: USDC }, { chain: 'base', token: '"><img src=x>' }, { chain: 'base/../x', token: USDC }, { chain: 'base', token: `${USDC}?x=1` }, {}]) assert.equal(w.chartFrameUrl(bad), null, JSON.stringify(bad));
+  assert.equal(w.CHART_BY, 'Chart by Zayden, trades via RouterHouse');
+  assert.deepEqual([w.chartHeight({ zaydenChart: 'height', height: 731.2 }), w.chartHeight({ zaydenChart: 'height', height: 9 }), w.chartHeight({ zaydenChart: 'height', height: 99999 })], [731, 200, 1600]);
+  for (const not of [null, 'height', { height: 500 }, { zaydenChart: 'height', height: 'x' }, { zaydenChart: 'other', height: 500 }]) assert.equal(w.chartHeight(not), null);
+  const src = readFileSync(join(ROOT, 'src', 'elements.ts'), 'utf8');
+  assert.match(src, /e\.source === this\.frame\.contentWindow && e\.origin === SITE/, 'only the chart\'s own frame may set the height');
+  assert.doesNotMatch(src.slice(src.indexOf('class ZaydenChart')), /postMessage\(|localStorage|document\.cookie|fetch\(/, 'the element sends nothing, keeps nothing and reads no data itself');
+  assert.equal(w.VERSION, JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version);
 });
 
 test('hosted script: the SRI file matches the bytes, under the size budget, API text never goes through innerHTML', () => {

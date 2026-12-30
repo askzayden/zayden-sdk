@@ -4,6 +4,24 @@ import type { Activity, ExplainResult, Finding, HolderMap } from '@askzayden/sdk
 export type Level = 'high' | 'caution' | 'none' | 'unknown';
 export const SITE = 'https://askzayden.xyz';
 
+// ---- the live chart ----
+/** The line under the chart. A partner that shows RouterHouse's trades through this chart carries it. */
+export const CHART_BY = 'Chart by Zayden, trades via RouterHouse';
+export const CHART_PERIODS = ['1m', '5m', '15m', '1h', '4h', '1d'] as const;
+export interface ChartInput { chain?: string | null; token?: string | null; period?: string | null; theme?: string | null; attribution?: string | null }
+/**
+ * The address of the chart's own frame on askzayden.xyz, or null when the chain or the token is not a plain one. Only checked values go
+ * into it. The line CHART_BY is on (by=1) unless attribution is "off"; a site that agreed to carry it gets it from Zayden either way.
+ */
+export function chartFrameUrl(i: ChartInput): string | null {
+  const chain = i.chain ?? '', token = i.token ?? '';
+  if (!/^[a-z]{2,12}$/.test(chain) || !/^(0x[0-9a-fA-F]{40}|[1-9A-HJ-NP-Za-km-z]{32,44})$/.test(token)) return null;
+  const q = [(CHART_PERIODS as readonly string[]).includes(i.period ?? '') ? `period=${i.period}` : null, `theme=${i.theme === 'light' || i.theme === 'auto' ? i.theme : 'dark'}`, i.attribution === 'off' ? null : 'by=1'].filter(Boolean);
+  return `${SITE}/embed/chart/${chain}/${token}?${q.join('&')}`;
+}
+/** The height the frame asks for, kept between 200 and 1,600 px; anything else from the frame is not a height. */
+export const chartHeight = (data: unknown): number | null => { const d = data as { zaydenChart?: unknown; height?: unknown } | null; const n = Number(d?.height); return !d || d.zaydenChart !== 'height' || !Number.isFinite(n) ? null : Math.min(1600, Math.max(200, Math.round(n))); };
+
 /** Chip text per level. "none" is never worded as a promise. */
 export const LEVEL_LABEL: { [k in Level]: string } = { high: 'High risk found', caution: 'Needs a second look', none: 'No known risks found', unknown: 'Checks incomplete' };
 export const levelOf = (l: string | null | undefined): Level => (l === 'high' || l === 'caution' || l === 'none' ? l : 'unknown');

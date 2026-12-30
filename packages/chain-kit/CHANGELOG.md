@@ -1,5 +1,9 @@
 # Changelog: @askzayden/chain-kit
 
+## 0.1.3 (2026-12-29)
+
+- The Explain script for block explorers loads widget 0.2.0. Nothing else changed.
+
 ## 0.1.2 (2026-12-29)
 
 - `zayden-chain --version`.

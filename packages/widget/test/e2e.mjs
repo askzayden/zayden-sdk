@@ -84,6 +84,28 @@ for (const [w, hgt] of [[390, 844], [1440, 900]]) for (const theme of ['dark', '
   if (shots) await p.screenshot({ path: join(shots, `widget-${w}-${theme}.png`), fullPage: true });
   await ctx.close();
 }
+// the live chart: a frame of its own, made when the visitor is near, sized by the frame's own word only
+{
+  const PEED = 'CBzRmZti7kHpVKLqH8qzJPtoZQ5tGfhn9e1GRi92deep';
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage(); const asked = [];
+  await p.route('https://askzayden.xyz/embed/chart/**', (r) => { asked.push(r.request().url()); return r.fulfill({ contentType: 'text/html', body: '<!doctype html><body style="margin:0;height:731px"><script>parent.postMessage({ zaydenChart: "height", height: 731 }, "*")</script></body>' }); });
+  await p.route('https://partner.example/chart', (r) => r.fulfill({ contentType: 'text/html', body: `<!doctype html><body style="margin:0"><zayden-chart id="a" chain="solana" token="${PEED}"></zayden-chart><zayden-chart id="b" chain="solana" token="${PEED}" period="1d" theme="light" attribution="off"></zayden-chart><zayden-chart id="c" chain="solana"></zayden-chart><div style="height:4000px"></div><zayden-chart id="far" chain="solana" token="${PEED}"></zayden-chart></body>` }));
+  await p.goto('https://partner.example/chart'); await p.addScriptTag({ path: join(ROOT, 'dist', 'zayden-widget.js') });
+  await p.locator('#a iframe').waitFor({ state: 'attached', timeout: 10_000 });
+  check((await p.locator('#a iframe').getAttribute('src')) === `https://askzayden.xyz/embed/chart/solana/${PEED}?theme=dark&by=1`, 'chart: the line is on by default');
+  check((await p.locator('#b iframe').getAttribute('src')) === `https://askzayden.xyz/embed/chart/solana/${PEED}?period=1d&theme=light`, 'chart: attribution="off" leaves it to Zayden');
+  check((await p.locator('#c').evaluate((e) => e.shadowRoot.textContent)).includes('needs a chain and a token'), 'chart: no token says so, and makes no frame');
+  check((await p.locator('#far').evaluate((e) => e.shadowRoot.querySelector('iframe'))) === null, 'chart: far down the page no frame is made yet');
+  await p.waitForFunction(() => document.querySelector('#a').shadowRoot.querySelector('iframe').style.height === '731px', null, { timeout: 10_000 }).catch(() => {});
+  check((await p.locator('#a iframe').evaluate((e) => e.style.height)) === '731px', 'chart: the frame sets its own height');
+  await p.evaluate(() => postMessage({ zaydenChart: 'height', height: 1234 }, '*')); await p.waitForTimeout(200);
+  check((await p.locator('#a iframe').evaluate((e) => e.style.height)) === '731px', 'chart: a height from anyone else is not taken');
+  check((await p.locator('#a iframe').getAttribute('title')) === 'Live chart by Zayden', 'chart: the frame has a name for screen readers');
+  await p.locator('#far').scrollIntoViewIfNeeded(); await p.locator('#far iframe').waitFor({ state: 'attached', timeout: 10_000 }).catch(() => {});
+  check((await p.locator('#far iframe').count()) === 1, 'chart: near the visitor the frame is made');
+  check(asked.length >= 2, 'chart: the frame was asked for');
+  await ctx.close();
+}
 // reduced motion: nothing animates
 {
   const ctx = await browser.newContext({ reducedMotion: 'reduce' }); const p = await ctx.newPage();

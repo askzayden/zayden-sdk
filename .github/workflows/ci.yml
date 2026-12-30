@@ -1,0 +1,22 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+concurrency: { group: 'ci-${{ github.ref }}', cancel-in-progress: true }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm ci --no-audit --no-fund
+        working-directory: packages
+      - run: npm run build && npm test
+        working-directory: packages
+      - run: for p in sdk widget react chain-kit; do (cd $p && npm pack --dry-run --ignore-scripts) || exit 1; done
+        working-directory: packages
+      - run: npm ci --no-audit --no-fund && npm test && npm pack --dry-run
+        working-directory: mcp

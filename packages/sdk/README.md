@@ -35,7 +35,7 @@ Privacy: https://askzayden.xyz/privacy
 - Explain a transaction, address or token in plain words
 - Ask the docs and get answers with sources, streamed or whole
 - Check an unsigned transaction: `pass`, `fail` or `not_checked`
-- Check who signed an answer
+- Check who signed an answer, and its public record (on the Morion test network today)
 - Typed from the public OpenAPI file, no dependencies, ESM and CommonJS
 - Never signs, sends or moves funds
 
@@ -95,7 +95,7 @@ for await (const ev of zayden.askStream('How do I accept payments with Tendra?')
 | `ask(question)` / `askStream(question)` | An answer from the docs with numbered sources | Live |
 | `chains()` | Chains Zayden reads, with live block heads | Live |
 | `fees()` / `pricing()` / `status()` | Fee paths that are on, the price list, what is switched on | Live |
-| `record()` / `verdict(id)` / `verifyVerdict(id, { rpcUrl })` | The public accuracy record and one signed verdict, checked against the anchor contract (test network today) | Soon |
+| `record()` / `verdict(id)` / `verifyVerdict(id, { rpcUrl })` | The public accuracy record and one signed verdict, checked against the anchor contract (test network today) | Live |
 | `holders({ chain, token })` | The holder map of a token (`state` says when it could not be read) | Live |
 
 A call to something marked Soon raises a `ZaydenError` whose `notOpenYet` is `true`.

@@ -61,7 +61,10 @@ import { AnswerCard, ExplainButton, HolderMapPanel, PreSignCard, TokenCard } fro
 <TokenCard token={token} chainId={8453} />
 <PreSignCard tx={pendingTx /* { chainId, from, to, data, value } or null */} onResult={(r) => setLevel(r.level)} />
 <HolderMapPanel token={token} chain="base" />   {/* says so when a map could not be read */}
+<LiveChart chain="solana" token={mint} />        {/* from 0.2.0; launch-curve coins too */}
 ```
+
+`LiveChart` takes `chain`, `token`, `period`, `theme` and `attribution`. It shows the line "Chart by Zayden, trades via RouterHouse"; `attribution={false}` hides it; sites that agreed to carry it leave it on. Details: `@askzayden/widget`, "Live chart".
 
 Works with Next.js (client components; the server prints the tag and it fills in the browser).
 
