@@ -16,11 +16,12 @@ npm install @askzayden/react
 ## Quickstart
 
 ```tsx
-import { AnswerCard, ExplainButton, TokenCard } from '@askzayden/react'
+import { AnswerCard, ExplainButton, LiveChart, TokenCard } from '@askzayden/react'
 
 <ExplainButton input={txHash} />
 <AnswerCard input={address} chainId={8453} />
 <TokenCard token={token} chainId={8453} />
+<LiveChart chain="solana" token={mint} />
 ```
 
 Privacy: https://askzayden.xyz/privacy
@@ -54,7 +55,7 @@ npm install @askzayden/react
 ## Quickstart
 
 ```tsx
-import { AnswerCard, ExplainButton, HolderMapPanel, PreSignCard, TokenCard } from '@askzayden/react';
+import { AnswerCard, ExplainButton, HolderMapPanel, LiveChart, PreSignCard, TokenCard } from '@askzayden/react';
 
 <ExplainButton input={txHash} />
 <AnswerCard input={address} chainId={8453} />
