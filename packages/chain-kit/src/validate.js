@@ -57,7 +57,7 @@ export function validateAdapter(adapter, schema) {
 export function adapterFileText(adapter) { return `${JSON.stringify(adapter, null, 2)}\n`; }
 
 /** A GitHub link that opens "create new file" with the adapter filled in; saving it there opens the pull request. */
-export function pullRequestUrl(adapter, repo = 'askzayden/gully-ai') {
+export function pullRequestUrl(adapter, repo = 'askzayden/zayden-sdk') {
   const q = new URLSearchParams({ filename: `packages/chain-kit/chains/${adapter.key}.json`, value: adapterFileText(adapter), message: `Chain adapter: ${adapter.name} (${adapter.chainId})`, description: 'Made with the Zayden chain kit. `npx @askzayden/chain-kit test` passed on my machine: yes / no' });
   return `https://github.com/${repo}/new/main?${q}`;
 }

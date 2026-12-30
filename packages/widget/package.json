@@ -1,7 +1,7 @@
 {
   "name": "@askzayden/widget",
-  "version": "0.1.2",
-  "description": "Zayden widgets: an Explain button, an answer card, a token card, a check-before-you-sign card and a holders panel as custom elements. Themed with CSS variables, dark by default. Read-only. Never signs.",
+  "version": "0.2.0",
+  "description": "Zayden widgets: an Explain button, an answer card, a token card, a check-before-you-sign card, a holders panel and the live chart as custom elements. Themed with CSS variables, dark by default. Read-only. Never signs.",
   "keywords": [
     "zayden",
     "widget",
@@ -11,7 +11,9 @@
     "evm",
     "explain",
     "wallet",
-    "explorer"
+    "explorer",
+    "chart",
+    "solana"
   ],
   "homepage": "https://docs.askzayden.xyz/widgets/",
   "bugs": {

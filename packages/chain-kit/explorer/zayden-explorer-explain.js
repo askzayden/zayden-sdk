@@ -1,4 +1,4 @@
-/*! Zayden Explain for block explorers 0.1.2 | MIT | https://docs.askzayden.xyz/explorers/ */
+/*! Zayden Explain for block explorers 0.1.3 | MIT | https://docs.askzayden.xyz/explorers/ */
 // One script tag adds an "Explain" button to transaction, address and token pages of a block explorer
 // (Blockscout, Gully Explorer, or any explorer with /tx/<hash>, /address/<address>, /token/<address> pages).
 //   <script src="…/zayden-explorer-explain.js" integrity="…" crossorigin="anonymous" data-chain="base" data-chain-id="8453" defer></script>
@@ -11,7 +11,7 @@
   if (!me || window.__zaydenExplorerExplain) return;
   window.__zaydenExplorerExplain = true;
   var cfg = me.dataset;
-  var WIDGET = { src: 'https://docs.askzayden.xyz/hosted/widget/0.1.2/zayden-widget.js', integrity: 'sha384-CIvNoyDOrE9vrw4D5sB0zELb0liJCAxeuBjLaun+LVRlGiO6t4S8NmWWcrUGLmFm' };
+  var WIDGET = { src: 'https://docs.askzayden.xyz/hosted/widget/0.2.0/zayden-widget.js', integrity: 'sha384-QTo74WNMhglw2bbkrPn2ia+u4KZ/PSpr6N8I1FjyoKXsvA1KiLZhhXwXxGN4rvIb' };
   var ROUTES = [[/\/tx\/(0x[0-9a-fA-F]{64})(?:[/?#]|$)/, 'Explain this transaction'], [/\/(?:address|token)\/(0x[0-9a-fA-F]{40})(?:[/?#]|$)/, 'Explain this address']];
   var host = null, last = '';
 

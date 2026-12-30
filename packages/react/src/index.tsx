@@ -82,6 +82,25 @@ export interface HolderMapPanelProps extends ZaydenCommonProps<HolderMap> { toke
 /** Top holders, shares and findings of a token, with a link to the full holder map. */
 export function HolderMapPanel(p: HolderMapPanelProps) { return useZayden('zayden-holder-map', { token: p.token, chain: p.chain }, p); }
 
+export interface LiveChartProps {
+  /** base, robinhood, bnb, elysium, ethereum or solana. */
+  chain: string;
+  /** The token's address on that chain. */
+  token: string;
+  /** The candle size the chart opens with. Left out: Zayden picks one with enough trades in it. */
+  period?: '1m' | '5m' | '15m' | '1h' | '4h' | '1d';
+  theme?: 'dark' | 'light' | 'auto';
+  /** false hides the line "Chart by Zayden, trades via RouterHouse". A site that agreed to carry the line leaves it on. */
+  attribution?: boolean;
+  className?: string;
+  style?: CSSProperties;
+}
+/** Zayden's live chart: candles from real trades, what happened in plain words, and a coin's launch curve as a labelled marker. */
+export function LiveChart(p: LiveChartProps) {
+  useEffect(() => { defineZaydenElements(); }, []);
+  return createElement('zayden-chart', { theme: p.theme ?? 'dark', class: p.className, style: p.style, attribution: p.attribution === false ? 'off' : undefined, chain: p.chain, token: p.token, period: p.period });
+}
+
 /** Point every Zayden component at your own proxy or client. Call once, before rendering. */
 export const configureZayden = configure;
 export type { ExplainResult, HolderMap, PreSignInput, TokenProfile } from '@askzayden/sdk';

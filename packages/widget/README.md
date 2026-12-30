@@ -42,7 +42,7 @@ Docs: [docs.askzayden.xyz/widgets](https://docs.askzayden.xyz/widgets/)
 <summary>Full reference</summary>
 
 **Zayden** explains anything onchain in plain words before you sign. These are its building blocks for any web page:
-five custom elements that read the Zayden API and draw themselves. No framework needed. Read-only: nothing here signs
+five custom elements that read the Zayden API and draw themselves, and the live chart. No framework needed. Read-only: nothing here signs
 or moves funds.
 
 - Docs: https://docs.askzayden.xyz/widgets/
@@ -62,7 +62,7 @@ defineZaydenElements();
 Or one script tag, pinned by its hash (the current tag is on the docs page):
 
 ```html
-<script src="https://docs.askzayden.xyz/hosted/widget/0.1.2/zayden-widget.js" integrity="sha384-…" crossorigin="anonymous" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@askzayden/widget@0.2.0/dist/zayden-widget.js" integrity="sha384-QTo74WNMhglw2bbkrPn2ia+u4KZ/PSpr6N8I1FjyoKXsvA1KiLZhhXwXxGN4rvIb" crossorigin="anonymous" defer></script>
 ```
 
 ## Elements
@@ -73,6 +73,7 @@ Or one script tag, pinned by its hash (the current tag is on the docs page):
 <zayden-token-card token="0x<token>" chain-id="8453"></zayden-token-card>
 <zayden-presign-card id="check"></zayden-presign-card>
 <zayden-holder-map token="0x<token>" chain="base"></zayden-holder-map>
+<zayden-chart chain="solana" token="<mint>" period="1h"></zayden-chart>
 <script>
   // before the wallet prompt: nothing is signed or sent
   document.getElementById('check').tx = { chainId: 8453, from, to, data, value };
@@ -86,8 +87,29 @@ Or one script tag, pinned by its hash (the current tag is on the docs page):
 | `zayden-token-card` | The token checks plus the last hour of transfers as a chart | Live |
 | `zayden-presign-card` | The same checks on a transaction that has not been sent | Live |
 | `zayden-holder-map` | Top holders, shares and findings | Live (says so when a map could not be read) |
+| `zayden-chart` | The live chart: candles from real trades, what happened in plain words, the latest trades | From 0.2.0. Pool coins: drawn while the newest trade is under 24 hours old. Launch-curve coins (DEEP Curve on Solana): drawn from the curve's own trades, however quiet |
 
-Each element fires `zayden:result` and `zayden:error`.
+Each of the first five fires `zayden:result` and `zayden:error`.
+
+## Live chart
+
+```html
+<zayden-chart chain="solana" token="CBzRmZti7kHpVKLqH8qzJPtoZQ5tGfhn9e1GRi92deep" theme="dark"></zayden-chart>
+```
+
+| Attribute | Takes |
+|---|---|
+| `chain` | `base`, `robinhood`, `bnb`, `elysium`, `ethereum` or `solana` |
+| `token` | The coin's contract address, or its mint on Solana |
+| `period` | `1m`, `5m`, `15m`, `1h`, `4h` or `1d`. Left out: Zayden picks one with enough trades in it |
+| `theme` | `dark` (default), `light` or `auto` |
+| `attribution` | `off` hides the line "Chart by Zayden, trades via RouterHouse". Sites that agreed to carry the line leave it on |
+
+- It is the chart of askzayden.xyz/chart in a frame of its own. It loads when a visitor gets near it, sets its own height, sets no cookie and keeps nothing about the visitor. No key.
+- A coin on its launch curve shows the curve as a marker under the chart: its name and how far it is on the way to its pool, as read from the chain. Not read is said as "not read".
+- What it says instead of a chart: "No trades yet" on a curve nobody traded on, "Unpriced" with the amount paid when no dollar price was read, "Catching up" when the trades read are not up to now, "Not read" when there was no answer.
+- Candles and trades come from RouterHouse's reading of the chain. They stay inside the frame: the element does not hand them to your page, and they are not for copying, storing or passing on.
+- With a Content Security Policy, allow `https://askzayden.xyz` in `frame-src`.
 
 ## Your brand
 

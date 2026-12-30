@@ -3,7 +3,7 @@
 import { createZayden, type Zayden, type ExplainResult, type HolderMap, type PreSignInput, type TokenProfile } from '@askzayden/sdk';
 import { ICONS, MARK_ON_DARK, MARK_ON_LIGHT, type IconName } from './assets.gen.js';
 import { CSS } from './styles.js';
-import { ago, answerView, chainMarkUrl, errorText, holderView, preSignView, short, sparkOf, SITE, type AnswerView } from './model.js';
+import { ago, answerView, chainMarkUrl, chartFrameUrl, chartHeight, errorText, holderView, preSignView, short, sparkOf, SITE, type AnswerView } from './model.js';
 
 type Child = Node | string | null | undefined | false;
 type Attrs = { [k: string]: string | number | boolean | null | undefined | ((e: Event) => void) };
@@ -266,12 +266,51 @@ export class ZaydenExplainButton extends ZaydenElement<ExplainResult> {
   private markLg(): HTMLElement { const m = this.mark(); m.setAttribute('width', '18'); m.setAttribute('height', '18'); return m; }
 }
 
+/**
+ * Zayden's live chart: price candles from real trades, what happened in plain words, and for a coin on its launch curve how far the curve
+ * is. It is the chart of askzayden.xyz/chart in a frame of its own, so nothing of it touches the page around it and nothing of the page
+ * reaches it. It loads when a visitor gets near it, sets its own height, sets no cookie and keeps nothing about the visitor.
+ * The candle data stays inside the frame: this element never hands it to the page.
+ */
+export class ZaydenChart extends Base {
+  static observedAttributes = ['chain', 'token', 'period', 'theme', 'attribution'];
+  private near = false;
+  private watch: IntersectionObserver | null = null;
+  private frame: HTMLIFrameElement | null = null;
+  private hear = (e: MessageEvent): void => {
+    const h2 = this.frame && e.source === this.frame.contentWindow && e.origin === SITE ? chartHeight(e.data) : null;
+    if (h2 && this.frame) { this.frame.style.height = `${h2}px`; this.style.minHeight = `${h2}px`; }
+  };
+  connectedCallback(): void {
+    if (this.watch) return;
+    if (!this.shadowRoot) this.attachShadow({ mode: 'open' });
+    this.style.display = 'block';
+    addEventListener('message', this.hear);
+    if (typeof IntersectionObserver === 'undefined') { this.near = true; this.draw(); return; }
+    this.watch = new IntersectionObserver((seen) => { if (seen.some((x) => x.isIntersecting)) { this.near = true; this.watch?.disconnect(); this.draw(); } }, { rootMargin: '400px' });
+    this.watch.observe(this);
+    this.draw();
+  }
+  disconnectedCallback(): void { this.watch?.disconnect(); this.watch = null; removeEventListener('message', this.hear); }
+  attributeChangedCallback(_n: string, a: string | null, b: string | null): void { if (this.shadowRoot && a !== b) this.draw(); }
+  private draw(): void {
+    const root = this.shadowRoot; if (!root) return;
+    const src = chartFrameUrl({ chain: this.getAttribute('chain'), token: this.getAttribute('token'), period: this.getAttribute('period'), theme: this.getAttribute('theme'), attribution: this.getAttribute('attribution') });
+    if (!src) { this.frame = null; this.style.minHeight = ''; root.replaceChildren(h('p', { part: 'body', style: 'margin:0;padding:16px;font:14px/1.4 system-ui,sans-serif;opacity:.8' }, 'This chart needs a chain and a token address.')); return; }
+    if (!this.near) { this.style.minHeight = '560px'; return; } // the frame is made when a visitor gets near it
+    if (this.frame && this.frame.src === src) return;
+    const f = h('iframe', { src, title: 'Live chart by Zayden', referrerpolicy: 'strict-origin-when-cross-origin', allow: 'clipboard-write', loading: 'lazy', style: 'border:0;width:100%;height:560px;display:block;border-radius:16px;color-scheme:normal' }) as HTMLIFrameElement;
+    this.frame = f; this.style.minHeight = '560px'; root.replaceChildren(f);
+  }
+}
+
 export const ELEMENTS = {
   'zayden-explain-button': ZaydenExplainButton,
   'zayden-answer-card': ZaydenAnswerCard,
   'zayden-token-card': ZaydenTokenCard,
   'zayden-presign-card': ZaydenPreSignCard,
   'zayden-holder-map': ZaydenHolderMap,
+  'zayden-chart': ZaydenChart,
 } as const;
 
 /** Register every Zayden element once. Does nothing on a server. */

@@ -1,5 +1,10 @@
 # Changelog: @askzayden/react
 
+## 0.2.0 (2026-12-29)
+
+- New component `LiveChart` (`chain`, `token`, `period`, `theme`, `attribution`): the `zayden-chart` element of `@askzayden/widget` 0.2.0.
+- The five other components work as before.
+
 ## 0.1.2 (2026-12-29)
 
 - README: install line, a short quickstart and what the package does, at the top. No change to the code.

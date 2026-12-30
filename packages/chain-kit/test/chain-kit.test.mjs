@@ -107,7 +107,7 @@ test('abiString reads both string and bytes32 symbols', () => {
 
 test('the pull request link carries the file, in the chains folder of the Zayden repo', () => {
   const u = new URL(pullRequestUrl(morion));
-  assert.equal(u.origin + u.pathname, 'https://github.com/askzayden/gully-ai/new/main');
+  assert.equal(u.origin + u.pathname, 'https://github.com/askzayden/zayden-sdk/new/main');
   assert.equal(u.searchParams.get('filename'), 'packages/chain-kit/chains/morion-testnet.json');
   assert.deepEqual(JSON.parse(u.searchParams.get('value')), morion);
 });
