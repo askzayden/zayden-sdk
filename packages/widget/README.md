@@ -23,6 +23,7 @@ defineZaydenElements()
 // <zayden-explain-button input="0x<tx hash or address>" chain-id="8453"></zayden-explain-button>
 // <zayden-answer-card input="0x<tx hash or address>" chain-id="8453"></zayden-answer-card>
 // <zayden-token-card token="0x<token>" chain-id="8453"></zayden-token-card>
+// <zayden-chart chain="solana" token="<mint>"></zayden-chart>
 ```
 
 Privacy: https://askzayden.xyz/privacy
